@@ -7,6 +7,7 @@
 
 ## Build
 - [ ] Replace placeholders in `src/data/site.ts`, `src/data/projects.ts`, About and Privacy copy
+- [ ] Replace every AI-generated image in `public/images/` (hero-1 to hero-4, project covers, studio-process) with the firm's own photos, and remove the "AI-generated design study" captions from `src/data/projects.ts`
 - [ ] Connect Sanity (`sanity/README.md`)
 - [ ] Fonts, favicon, Open Graph image
 - [ ] Strict Content-Security-Policy added and tested
