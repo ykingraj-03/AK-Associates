@@ -6,6 +6,17 @@ test("home page loads with headline and navigation", async ({ page }) => {
   await expect(page.getByRole("navigation", { name: "Main" }).or(page.getByRole("button", { name: /menu/i }))).toBeVisible();
 });
 
+test("mobile menu closes on Escape and returns focus to its button", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto("/");
+  const toggle = page.getByRole("button", { name: "Menu" });
+  await toggle.click();
+  await expect(page.getByRole("navigation", { name: "Mobile" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("navigation", { name: "Mobile" })).toHaveCount(0);
+  await expect(toggle).toBeFocused();
+});
+
 test("projects page filters by status", async ({ page }) => {
   await page.goto("/projects");
   await page.getByRole("button", { name: "Ongoing" }).click();

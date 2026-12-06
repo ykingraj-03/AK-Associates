@@ -65,11 +65,14 @@ html.lenis body {
   outline-offset: 3px;
 }
 
-.eyebrow {
-  font-size: 0.72rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
+/* In the components layer so colour utilities such as text-gold-bright can override it. */
+@layer components {
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
 }
 
 .link-underline {
