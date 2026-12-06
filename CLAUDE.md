@@ -83,4 +83,4 @@ Efficient usage:
 - Commit after every working slice so any step can be rolled back.
 
 ## Open items before launch
-See `docs/launch-checklist.md`.
+See `docs/project-status.md` (whole lifecycle: done, next, left) and `docs/launch-checklist.md`.

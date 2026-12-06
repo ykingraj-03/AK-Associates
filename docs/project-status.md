@@ -1,0 +1,81 @@
+# Project status: AK & Associates website
+
+Last updated: 7 December 2026. Repository: github.com/ykingraj-03/AK-Associates (private), branch `main`.
+
+Legend: [x] done · [>] next up · [ ] left to do · (client) needs the client · (you) needs your account or decision
+
+## 1. Discovery and decisions
+- [x] Goals set: portfolio, local search ranking (Lucknow), enquiries through a guided chat
+- [x] Stack and hosting decided: Next.js, Tailwind, GSAP, Cloudflare Workers via OpenNext, Sanity later, Resend for email
+- [x] Design direction: paper, navy, royal blue, gold; Cormorant Garamond, Inter, Pinyon Script
+- [x] Scope v1: Home, Projects, Project detail, Studio, Services, Contact, Privacy
+- [ ] Brand direction and final palette signed off (client)
+
+## 2. Project setup
+- [x] Scaffold, git repository, first commit
+- [x] Code on GitHub, private repository
+- [x] CI on every push: typecheck, lint, unit tests, build, Playwright browser tests (first run green)
+- [x] Preview tooling: dev server, Cloudflare preview (staging and production builds)
+
+## 3. Design and build
+- [x] All v1 pages, header, footer, mobile menu (Escape closes it)
+- [x] Landing slideshow: crossfade, slow zoom and pan, pause control, reduced-motion still image
+- [x] Headline animation, scroll reveals, smooth scrolling
+- [x] Guided enquiry chat with consent checkbox, posting to `/api/enquiry`
+- [x] Project filtering (all, completed, ongoing)
+- [x] UI/UX review fixes: label contrast on dark bands, 24px tap targets, About page layout
+- [ ] Favicon, phone home-screen icon
+- [ ] Image optimisation on Cloudflare (Cloudflare Images loader)
+- [ ] Connect Sanity so the firm can add projects themselves (`sanity/README.md`)
+- [ ] Admin guide for adding a project
+
+## 4. Quality, SEO and security
+- [x] Unit tests (14) and browser tests (8) in CI
+- [x] Accessibility: contrast, keyboard menu, tap targets, reduced motion, alt text
+- [x] SEO: per-page titles, descriptions, canonical URLs, share previews and image, Lucknow in titles
+- [x] Structured data: WebSite, ArchitecturalFirm (area served, services), project CreativeWork, breadcrumbs
+- [x] Sitemap, robots (blocked except on production), `/llms.txt` for AI search
+- [x] Security headers and Content-Security-Policy, tested on every page and through the chat
+- [x] Enquiry API: size limit, validation, honeypot, rate limit, Turnstile, escaped email
+- [x] Guarded production build: refuses wrong site URL or missing Turnstile key
+- [ ] Lighthouse on mobile: Performance 90+, Accessibility 95+, SEO 100 (after real content)
+- [ ] Testing on real phones, Safari and Firefox
+
+## 5. Content (client)
+- [ ] Logo, firm name style, story, team names and photos
+- [ ] Real address, phone, email, WhatsApp (`src/data/site.ts`)
+- [ ] Projects: title, location, year, area, status, brief, materials, 3 to 10 photos each, permission to publish
+- [ ] Replace all AI-generated images and remove their captions
+- [ ] Final copy for Home, Studio, Services
+- [ ] Privacy policy reviewed (DPDP Act)
+
+## 6. Accounts and infrastructure (you, with the client)
+- [>] Staging deploy on a free `workers.dev` address for client review (needs `npx wrangler login`)
+- [ ] Domain registered in the client's name, DNS on Cloudflare
+- [ ] Business email with SPF, DKIM, DMARC
+- [ ] Resend account, sending domain verified; `RESEND_API_KEY`, `ENQUIRY_TO`, `ENQUIRY_FROM` set as Cloudflare secrets
+- [ ] Turnstile site created; site key in `.env.production.local`, secret as a Cloudflare secret
+- [ ] `.env.production.local` with the real `NEXT_PUBLIC_SITE_URL`
+
+## 7. Launch
+- [ ] `npm run cf:preview:prod` checked, then `npm run cf:deploy`
+- [ ] Custom domain attached, HTTPS forced
+- [ ] Cloudflare WAF rate-limit rule on `/api/enquiry`, Bot Fight Mode on
+- [ ] Real enquiry sent end to end and received by the firm
+- [ ] After deploy: robots allows crawling; sitemap and share tags show the real domain
+- [ ] Client sign-off
+
+## 8. After launch
+- [ ] Google Search Console verified, sitemap submitted
+- [ ] Google Business Profile claimed; name, address, phone match the site
+- [ ] Analytics (GA4 or Plausible) with events: enquiry sent, phone click, email click; add its origins to the CSP
+- [ ] Uptime monitoring and error tracking
+- [ ] Maintenance plan agreed; new projects added regularly (they drive local ranking)
+
+## Next session, in order
+1. Staging deploy to `workers.dev` so the client can review on their phone
+2. Favicon and home-screen icon
+3. Collect client content; swap in real details and photos
+4. Accounts: domain, email, Resend, Turnstile; then production deploy
+
+Detailed launch items also live in `docs/launch-checklist.md`.
