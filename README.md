@@ -14,7 +14,8 @@ Open http://localhost:3000. With no email keys set, enquiries are printed in the
 ## Deploy
 ```powershell
 npx wrangler login
-npm run cf:preview   # check on the Cloudflare runtime
+# once: create .env.production.local with NEXT_PUBLIC_SITE_URL=https://<domain> and NEXT_PUBLIC_TURNSTILE_SITE_KEY=<key>
+npm run cf:preview:prod   # production build, checked locally
 npm run cf:deploy
 ```
 Set secrets with `npx wrangler secret put RESEND_API_KEY` (and `ENQUIRY_TO`, `ENQUIRY_FROM`, `TURNSTILE_SECRET_KEY`).

@@ -19,7 +19,8 @@
 - [ ] Turnstile site created; both keys set
 - [ ] Cloudflare Worker deployed; secrets set; custom domain attached; HTTPS forced
 - [ ] WAF rate-limit rule on `/api/enquiry`; Bot Fight Mode on
-- [ ] `NEXT_PUBLIC_ENV=production` and `NEXT_PUBLIC_SITE_URL` set on production only
+- [ ] `.env.production.local` created with the real `NEXT_PUBLIC_SITE_URL` (https) and `NEXT_PUBLIC_TURNSTILE_SITE_KEY`; these are baked in at build time, so deploy only with `npm run cf:deploy` (it sets `NEXT_PUBLIC_ENV=production`)
+- [ ] After deploy: `robots.txt` allows crawling, `sitemap.xml` and share tags (`og:url`, `og:image`) use the real domain
 
 ## Quality
 - [ ] `npm test`, `npm run test:e2e`, `npm run build` green

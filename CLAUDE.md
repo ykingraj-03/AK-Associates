@@ -22,9 +22,12 @@ npm run lint
 npm test             # vitest unit tests (tests/unit)
 npm run test:e2e     # playwright (tests/e2e); first run: npx playwright install
 npm run build        # production build
-npm run cf:preview   # build and run on the Cloudflare runtime locally
-npm run cf:deploy    # build and deploy (needs `wrangler login`)
+npm run cf:preview       # staging build on the Cloudflare runtime locally (robots.txt blocks crawlers)
+npm run cf:preview:prod  # production build, run locally, to check before deploying
+npm run cf:deploy        # production build and deploy (needs `wrangler login` and .env.production.local)
 ```
+NEXT_PUBLIC_* values are fixed at build time. `cf:deploy` reads `.env.production.local`, refuses to build if `NEXT_PUBLIC_SITE_URL` is missing, local or a placeholder or `NEXT_PUBLIC_TURNSTILE_SITE_KEY` is empty, and forces `NEXT_PUBLIC_ENV=production` (`scripts/build-production.mjs`). Never deploy the output of `cf:build` / `cf:preview`.
+
 Windows: use PowerShell or the VS Code terminal. Node 22 or newer.
 
 ## Structure
