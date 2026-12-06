@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { site } from "@/data/site";
 
+import SafeImage from "@/components/SafeImage";
+
 export const metadata: Metadata = {
   title: "Contact",
   description: "Contact AK & Associates to discuss your project.",
@@ -31,12 +33,17 @@ export default function ContactPage() {
             </p>
           </div>
         </address>
-        <div className="border border-line p-8">
-          <p className="font-script text-4xl text-accent">Prefer to chat?</p>
-          <p className="mt-3 leading-7 text-ink-soft">
-            Use the <strong className="font-medium text-ink">Start an enquiry</strong> button at the bottom right. Answer a
-            few quick questions and leave a phone number or email. The studio receives it straight away.
-          </p>
+        <div className="overflow-hidden border border-line">
+          <div className="relative overflow-hidden aspect-[2/1]">
+            <SafeImage src="/images/hero-3.jpg" alt="Warm timber screens beside a garden window" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+          </div>
+          <div className="p-8">
+            <p className="font-script text-4xl text-accent">Prefer to chat?</p>
+            <p className="mt-3 leading-7 text-ink-soft">
+              Use the <strong className="font-medium text-ink">Start an enquiry</strong> button at the bottom right. Answer a
+              few quick questions and leave a phone number or email. The studio receives it straight away.
+            </p>
+          </div>
         </div>
       </div>
     </div>

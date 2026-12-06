@@ -50,6 +50,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           <div className="ph absolute inset-0" role="img" aria-label={`${project.title} (image to be added)`} />
         )}
       </Reveal>
+      {project.images[0]?.caption && <p className="mt-2 text-sm text-ink-soft">{project.images[0].caption}</p>}
 
       <div className="mt-16 grid gap-12 md:grid-cols-[1fr_2fr]">
         <dl className="grid grid-cols-2 gap-6 text-sm md:grid-cols-1">

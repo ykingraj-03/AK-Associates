@@ -25,6 +25,7 @@ export default function ProjectCard({ project, priority = false }: { project: Pr
             {project.status === "ongoing" ? "Ongoing" : "Completed"}
           </span>
         </div>
+        {cover?.caption && <p className="mt-2 text-xs text-ink-soft">{cover.caption}</p>}
         <div className="mt-5 flex items-baseline justify-between gap-4">
           <h3 className="font-serif text-2xl md:text-3xl">{project.title}</h3>
           <span className="shrink-0 text-sm text-ink-soft">{project.year}</span>

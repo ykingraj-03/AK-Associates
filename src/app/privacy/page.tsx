@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { site } from "@/data/site";
 
+import SafeImage from "@/components/SafeImage";
+
 export const metadata: Metadata = {
   title: "Privacy",
   description: "How AK & Associates handles personal information submitted through this website.",
@@ -26,6 +28,9 @@ export default function PrivacyPage() {
           You can ask us to access, correct or delete your information at any time by writing to{" "}
           <a className="underline" href={`mailto:${site.email}`}>{site.email}</a>.
         </p>
+      </div>
+      <div className="relative overflow-hidden mt-10 h-24">
+        <SafeImage src="/images/hero-2.jpg" alt="" fill sizes="(min-width: 768px) 720px, 100vw" className="object-cover" />
       </div>
     </div>
   );

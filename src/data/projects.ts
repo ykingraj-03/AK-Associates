@@ -13,7 +13,7 @@ export type Project = {
   summary: string;
   description: string;
   /** Image URLs. Empty means the placeholder block is shown. */
-  images: { src: string; alt: string }[];
+  images: { src: string; alt: string; caption?: string }[];
 };
 
 export const placeholderProjects: Project[] = [
@@ -28,7 +28,7 @@ export const placeholderProjects: Project[] = [
     summary: "A family home organised around a shaded central courtyard.",
     description:
       "Placeholder text. Describe the brief, the site, the design idea and the materials used. Two to four short paragraphs work best for readers and for search engines.",
-    images: [{ src: "/images/courtyard-residence-1.jpg", alt: "Courtyard Residence exterior" }],
+    images: [{ src: "/images/courtyard-residence-1.jpg", alt: "Timber doors frame a tree in a shaded courtyard", caption: "AI-generated design study" }],
   },
   {
     slug: "riverside-office",
@@ -41,7 +41,7 @@ export const placeholderProjects: Project[] = [
     summary: "A daylight-led workplace with open floors and quiet edges.",
     description:
       "Placeholder text. Describe the brief, the site, the design idea and the materials used.",
-    images: [{ src: "/images/riverside-office-1.jpg", alt: "Riverside Office exterior" }],
+    images: [{ src: "/images/riverside-office-1.jpg", alt: "Terracotta fins shade a glazed office beside a river", caption: "AI-generated design study" }],
   },
   {
     slug: "hillside-school",
@@ -54,7 +54,7 @@ export const placeholderProjects: Project[] = [
     summary: "A campus of low buildings that follow the contour of the slope.",
     description:
       "Placeholder text. Describe the brief, the site, the design idea and current construction stage.",
-    images: [{ src: "/images/hillside-school-1.jpg", alt: "Hillside School exterior" }],
+    images: [{ src: "/images/hillside-school-1.jpg", alt: "Brick classroom wings step up a green hillside", caption: "AI-generated design study" }],
   },
   {
     slug: "lantern-house",
@@ -67,6 +67,6 @@ export const placeholderProjects: Project[] = [
     summary: "A compact urban house lit from above through a timber lantern.",
     description:
       "Placeholder text. Describe the brief, the site, the design idea and current construction stage.",
-    images: [{ src: "/images/lantern-house-1.jpg", alt: "Lantern House exterior" }],
+    images: [{ src: "/images/lantern-house-1.jpg", alt: "A compact house with a glowing rooftop lantern at dusk", caption: "AI-generated design study" }],
   },
 ];

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Reveal from "@/components/Reveal";
 import { site } from "@/data/site";
 
+import SafeImage from "@/components/SafeImage";
+
 export const metadata: Metadata = {
   title: "Services",
   description: "Architecture, interior design, planning approvals and site supervision from AK & Associates.",
@@ -13,6 +15,9 @@ export default function ServicesPage() {
     <div className="mx-auto max-w-7xl px-6 pb-12 pt-16 md:px-10 md:pt-24">
       <p className="eyebrow mb-6">Services</p>
       <h1 className="mb-16 font-serif text-5xl leading-tight md:text-7xl">What we do</h1>
+      <div className="relative overflow-hidden mb-10 aspect-[2/1] md:aspect-[4/1]">
+        <SafeImage src="/images/hero-2.jpg" alt="Sunlight through a perforated brick arcade" fill sizes="(min-width: 1280px) 1200px, 100vw" className="object-cover" />
+      </div>
       <ol>
         {site.services.map((s, i) => (
           <li key={s.title} className="border-t border-line py-10">
