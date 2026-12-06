@@ -64,6 +64,20 @@ test("enquiry chatbot collects details and submits", async ({ page }) => {
   await expect(page.getByText(/Your enquiry has been sent/)).toBeVisible();
 });
 
+test("pages load with a CSP header and no policy violations", async ({ page }) => {
+  const violations: string[] = [];
+  page.on("console", (msg) => {
+    if (/Content Security Policy|Refused to/i.test(msg.text())) violations.push(msg.text());
+  });
+  for (const path of ["/", "/projects", "/projects/courtyard-residence", "/about", "/services", "/contact"]) {
+    const res = await page.goto(path);
+    expect(res?.headers()["content-security-policy"]).toContain("frame-ancestors 'none'");
+  }
+  await page.getByRole("button", { name: "Start an enquiry" }).click();
+  await page.getByRole("button", { name: "New home" }).click();
+  expect(violations).toEqual([]);
+});
+
 test("robots and sitemap respond", async ({ request }) => {
   expect((await request.get("/robots.txt")).ok()).toBeTruthy();
   expect((await request.get("/sitemap.xml")).ok()).toBeTruthy();

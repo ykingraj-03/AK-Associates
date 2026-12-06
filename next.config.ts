@@ -1,9 +1,42 @@
 import type { NextConfig } from "next";
 
-// Security headers applied to every route. A strict Content-Security-Policy
-// is added later (see CLAUDE.md, "Security") once all third-party origins
-// (Turnstile, analytics, Sanity CDN) are final.
+const isDev = process.env.NODE_ENV === "development";
+
+// Content-Security-Policy. Static-friendly variant from the Next.js CSP guide
+// (node_modules/next/dist/docs/app/guides/content-security-policy.md): no nonces,
+// because nonces force every page to render per request and the site is static
+// on Cloudflare. Inline scripts stay allowed (Next.js streams page data in inline
+// scripts); scripts, frames and connections from any other origin are blocked.
+//
+// Third-party origins, one place to add more:
+// - Cloudflare Turnstile (enquiry chat spam check): script + iframe.
+// - Sanity image CDN: images, once the CMS is connected.
+// - Analytics (GA4 or Plausible): add its script/connect origins when chosen.
+const TURNSTILE = "https://challenges.cloudflare.com";
+const SANITY_CDN = "https://cdn.sanity.io";
+
+const csp = [
+  "default-src 'self'",
+  // 'unsafe-eval' only in dev: React uses eval for server error stacks there.
+  `script-src 'self' 'unsafe-inline' ${TURNSTILE}${isDev ? " 'unsafe-eval'" : ""}`,
+  // Inline styles come from next/image, next/font and GSAP.
+  "style-src 'self' 'unsafe-inline'",
+  `img-src 'self' data: blob: ${SANITY_CDN}`,
+  "font-src 'self'",
+  `connect-src 'self'${isDev ? " ws: wss:" : ""}`,
+  `frame-src ${TURNSTILE}`,
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  "manifest-src 'self'",
+  "worker-src 'self' blob:",
+  ...(isDev ? [] : ["upgrade-insecure-requests"]),
+].join("; ");
+
+// Security headers applied to every route.
 const securityHeaders = [
+  { key: "Content-Security-Policy", value: csp },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },

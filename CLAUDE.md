@@ -54,7 +54,7 @@ docs/                    decisions and launch checklist
 - No secrets in the repo or in `NEXT_PUBLIC_*` variables except the Turnstile site key. `.env.local` is git-ignored; `.env.example` lists every variable.
 - `/api/enquiry` is the single write path: keep size limit, zod validation, honeypot, rate limit, Turnstile and HTML-escaped email. Never log full enquiry bodies in production.
 - Cloudflare: add a WAF rate-limit rule on `/api/enquiry` and enable Bot Fight Mode at launch.
-- Security headers are in `next.config.ts`. A strict CSP must be added before launch (Turnstile, analytics and Sanity CDN origins); test it so animations and the chat still work.
+- Security headers and the Content-Security-Policy are in `next.config.ts` (static-friendly, no nonces; only Cloudflare Turnstile is allowed as an outside script/frame). Adding analytics or any third-party script means adding its origins there, then checking the browser console for CSP violations on every page and through the chat. `tests/unit/csp.test.ts` guards the policy.
 - Privacy page and the chat consent checkbox are required because personal data is collected (India DPDP Act). The privacy text is a DRAFT.
 
 ## SEO rules
