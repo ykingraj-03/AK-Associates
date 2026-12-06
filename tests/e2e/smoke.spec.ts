@@ -17,6 +17,30 @@ test("mobile menu closes on Escape and returns focus to its button", async ({ pa
   await expect(toggle).toBeFocused();
 });
 
+test("landing slideshow advances, pauses and can be picked", async ({ page }) => {
+  await page.goto("/");
+  const current = page.locator('button[aria-current="true"][aria-label^="Show background photo"]');
+  await expect(current).toHaveAttribute("aria-label", /photo 1 of/);
+  await expect(current).toHaveAttribute("aria-label", /photo 2 of/, { timeout: 9000 });
+
+  await page.getByRole("button", { name: "Pause background slideshow" }).click();
+  await page.waitForTimeout(7000);
+  await expect(current).toHaveAttribute("aria-label", /photo 2 of/);
+
+  await page.getByRole("button", { name: /Show background photo 4 of/ }).click();
+  await expect(current).toHaveAttribute("aria-label", /photo 4 of/);
+});
+
+test("landing slideshow stays still with reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.waitForTimeout(7000);
+  await expect(page.locator('button[aria-current="true"][aria-label^="Show background photo"]')).toHaveAttribute(
+    "aria-label",
+    /photo 1 of/,
+  );
+});
+
 test("projects page filters by status", async ({ page }) => {
   await page.goto("/projects");
   await page.getByRole("button", { name: "Ongoing" }).click();

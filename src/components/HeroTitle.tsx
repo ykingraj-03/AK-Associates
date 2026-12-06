@@ -8,11 +8,13 @@ type Props = {
   lines: string[];
   /** Optional script-font accent word shown after the lines. */
   accent?: string;
+  /** Colour class for the accent; use text-gold-bright on dark backgrounds. */
+  accentClassName?: string;
 };
 
 // The one signature moment: a headline that rises line by line out of a mask.
 // Text is real, selectable and in the DOM for SEO and screen readers.
-export default function HeroTitle({ lines, accent }: Props) {
+export default function HeroTitle({ lines, accent, accentClassName = "text-accent" }: Props) {
   const root = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -50,7 +52,7 @@ export default function HeroTitle({ lines, accent }: Props) {
         </span>
       ))}
       {accent ? (
-        <span className="hero-accent mt-2 block font-script text-[0.62em] leading-none text-accent">
+        <span className={`hero-accent mt-2 block font-script text-[0.62em] leading-none ${accentClassName}`}>
           {accent}
         </span>
       ) : null}
