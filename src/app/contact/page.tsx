@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/data/site";
-
 import SafeImage from "@/components/SafeImage";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact",
-  description: "Contact AK & Associates to discuss your project.",
-  alternates: { canonical: "/contact" },
-};
+  description: "Contact AK & Associates, architects in Lucknow, to discuss your home, office or institutional project.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

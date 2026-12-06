@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import ProjectGrid from "@/components/ProjectGrid";
 import { getProjects } from "@/lib/projects";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Projects",
-  description: "Completed and ongoing architecture and interior projects by AK & Associates.",
-  alternates: { canonical: "/projects" },
-};
+  description: "Completed and ongoing architecture and interior projects by AK & Associates in Lucknow and Uttar Pradesh.",
+  path: "/projects",
+});
 
 export default async function ProjectsPage() {
   const projects = await getProjects();

@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 import ChatWidget from "@/components/ChatWidget";
 import JsonLd from "@/components/JsonLd";
+import { pageMetadata } from "@/lib/seo";
 
 const display = Cormorant_Garamond({
   variable: "--font-display",
@@ -16,18 +17,13 @@ const display = Cormorant_Garamond({
 const body = Inter({ variable: "--font-body", subsets: ["latin"] });
 const script = Pinyon_Script({ variable: "--font-script", subsets: ["latin"], weight: "400" });
 
+// Home page values; each page overrides them through pageMetadata() in src/lib/seo.ts.
+const homeMeta = pageMetadata({ description: site.description, path: "/" });
+
 export const metadata: Metadata = {
+  ...homeMeta,
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} | Architects`, template: `%s | ${site.name}` },
-  description: site.description,
-  openGraph: {
-    type: "website",
-    siteName: site.name,
-    title: `${site.name} | Architects`,
-    description: site.description,
-    locale: "en_IN",
-  },
-  alternates: { canonical: "/" },
+  title: { default: site.defaultTitle, template: `%s | ${site.name}` },
 };
 
 export const viewport: Viewport = { themeColor: "#f5f2ec" };
@@ -47,12 +43,32 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <JsonLd
           data={{
             "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: site.name,
+            url: site.url,
+            inLanguage: "en-IN",
+          }}
+        />
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
             "@type": "ArchitecturalFirm",
+            "@id": `${site.url}/#firm`,
             name: site.name,
             description: site.description,
             url: site.url,
+            image: `${site.url}/opengraph-image`,
             email: site.email,
             telephone: site.phone,
+            areaServed: site.areaServed.map((name) => ({ "@type": "Place", name })),
+            hasOfferCatalog: {
+              "@type": "OfferCatalog",
+              name: "Services",
+              itemListElement: site.services.map((s) => ({
+                "@type": "Offer",
+                itemOffered: { "@type": "Service", name: s.title, description: s.body },
+              })),
+            },
             address: {
               "@type": "PostalAddress",
               streetAddress: site.address.street,

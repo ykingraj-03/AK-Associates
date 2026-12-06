@@ -1,5 +1,4 @@
 import Link from "next/link";
-
 import SafeImage from "@/components/SafeImage";
 
 export default function NotFound() {

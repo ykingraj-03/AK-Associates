@@ -4,8 +4,12 @@ export const site = {
   name: "AK & Associates",
   shortName: "AK & Associates",
   tagline: "Architecture, interiors and planning",
+  /** Default page title; carries the local search phrase. */
+  defaultTitle: "AK & Associates | Architects in Lucknow",
   description:
-    "AK & Associates is an architecture practice designing homes, workplaces and public buildings with clarity, craft and care.",
+    "AK & Associates is an architecture and interior design practice in Lucknow, designing homes, workplaces and public buildings with clarity, craft and care.",
+  /** Places the firm works in, for local search structured data. */
+  areaServed: ["Lucknow", "Uttar Pradesh"],
   // TODO(client): replace with the real production domain.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com",
   email: "hello@example.com",

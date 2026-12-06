@@ -6,6 +6,7 @@ import Reveal from "@/components/Reveal";
 import SafeImage from "@/components/SafeImage";
 import { getProject, getProjects } from "@/lib/projects";
 import { site } from "@/data/site";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateStaticParams() {
   return (await getProjects()).map((p) => ({ slug: p.slug }));
@@ -15,11 +16,13 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
   const { slug } = await params;
   const project = await getProject(slug);
   if (!project) return {};
-  return {
-    title: project.title,
-    description: `${project.summary} ${project.category} project in ${project.location}.`,
-    alternates: { canonical: `/projects/${project.slug}` },
-  };
+  const cover = project.images[0];
+  return pageMetadata({
+    title: `${project.title}, ${project.location}`,
+    description: `${project.summary} ${project.category} project in ${project.location} by ${site.name}.`,
+    path: `/projects/${project.slug}`,
+    image: cover ? { url: cover.src, alt: cover.alt } : undefined,
+  });
 }
 
 export default async function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
@@ -37,7 +40,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
   return (
     <article className="mx-auto max-w-7xl px-6 pb-12 pt-16 md:px-10 md:pt-24">
-      <Link href="/projects" className="link-underline pb-1 text-sm text-ink-soft">
+      <Link href="/projects" className="link-underline inline-block py-1.5 text-sm text-ink-soft">
         ← All projects
       </Link>
       <h1 className="mt-10 max-w-4xl font-serif text-5xl leading-tight md:text-7xl">{project.title}</h1>
@@ -74,9 +77,23 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           "@type": "CreativeWork",
           name: project.title,
           description: project.summary,
+          url: `${site.url}/projects/${project.slug}`,
+          ...(project.images.length ? { image: project.images.map((img) => `${site.url}${img.src}`) } : {}),
           dateCreated: project.year,
+          genre: project.category,
           locationCreated: { "@type": "Place", name: project.location },
-          creator: { "@type": "Organization", name: site.name },
+          creator: { "@type": "ArchitecturalFirm", "@id": `${site.url}/#firm`, name: site.name },
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+            { "@type": "ListItem", position: 2, name: "Projects", item: `${site.url}/projects` },
+            { "@type": "ListItem", position: 3, name: project.title, item: `${site.url}/projects/${project.slug}` },
+          ],
         }}
       />
     </article>

@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/data/site";
-
 import SafeImage from "@/components/SafeImage";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy",
   description: "How AK & Associates handles personal information submitted through this website.",
-  alternates: { canonical: "/privacy" },
-};
+  path: "/privacy",
+});
 
 // DRAFT. Must be reviewed by the client (and a lawyer if required) before launch.
 // India's Digital Personal Data Protection Act applies to enquiry data.

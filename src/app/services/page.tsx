@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Reveal from "@/components/Reveal";
 import { site } from "@/data/site";
-
 import SafeImage from "@/components/SafeImage";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Services",
-  description: "Architecture, interior design, planning approvals and site supervision from AK & Associates.",
-  alternates: { canonical: "/services" },
-};
+  description: "Architecture, interior design, planning approvals and site supervision in Lucknow from AK & Associates.",
+  path: "/services",
+});
 
 export default function ServicesPage() {
   return (
