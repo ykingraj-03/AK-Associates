@@ -114,7 +114,7 @@ export default function HeroSlideshow({ slides, interval = 6000 }: Props) {
             onClick={() => setPaused((p) => !p)}
             aria-pressed={paused}
             aria-label={paused ? "Play background slideshow" : "Pause background slideshow"}
-            className="text-xs uppercase tracking-[0.22em] text-paper/80 transition-colors hover:text-gold-bright"
+            className="py-3 text-xs uppercase tracking-[0.22em] text-paper/80 transition-colors hover:text-gold-bright"
           >
             {paused ? "Play" : "Pause"}
           </button>
