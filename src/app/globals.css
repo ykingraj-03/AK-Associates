@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+/* Design tokens. Warm stone paper, deep ink, one bronze accent.
+   Placeholder palette: confirm with the client before launch. */
+:root {
+  --paper: #f5f2ec;
+  --paper-2: #ece7de;
+  --ink: #14182b;
+  --ink-soft: #55586b;
+  --line: #d9d3c7;
+  --royal: #1f3d99;       /* royal blue: buttons, bands, key surfaces */
+  --royal-deep: #0e1f5c;  /* deep navy: footer, dark sections */
+  --gold: #9c7626;        /* gold for text on light (passes large-text contrast) */
+  --gold-bright: #d4af5a; /* gold for text and lines on dark blue */
+  --accent: var(--gold);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-royal: var(--royal);
+  --color-royal-deep: var(--royal-deep);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-display);
+  --font-script: var(--font-script);
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-body), system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--gold-bright);
+  color: var(--royal-deep);
+}
+
+:focus-visible {
+  outline: 2px solid var(--royal);
+  outline-offset: 3px;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.link-underline {
+  background-image: linear-gradient(var(--gold), var(--gold));
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.4s ease;
+}
+.link-underline:hover,
+.link-underline[aria-current="page"] {
+  background-size: 100% 1px;
+}
+
+/* Placeholder image blocks until real photography arrives */
+.ph {
+  background:
+    linear-gradient(135deg, rgba(31, 61, 153, 0.16), rgba(212, 175, 90, 0.14)),
+    repeating-linear-gradient(
+      45deg,
+      var(--paper-2),
+      var(--paper-2) 14px,
+      #e4ddd0 14px,
+      #e4ddd0 15px
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold-bright), transparent);
+}
