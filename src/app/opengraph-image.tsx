@@ -1,6 +1,9 @@
 import { ImageResponse } from "next/og";
 import { site } from "@/data/site";
 
+// Built once at build time (also required by the GitHub Pages static export).
+export const dynamic = "force-static";
+
 // Site-wide share image (link previews on WhatsApp, LinkedIn, X and so on).
 // Generated at build time. Pages with their own photo override it via pageMetadata().
 // Colours are the globals.css tokens written out, because ImageResponse cannot read CSS variables.

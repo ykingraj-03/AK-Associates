@@ -1,0 +1,61 @@
+# Client demo on GitHub Pages: https://ykingraj-03.github.io/AK-Associates/
+# A static export of the site (see next.config.ts, GITHUB_PAGES_DEMO). The enquiry
+# chat runs but sends nothing. The real site deploys to Cloudflare, not here.
+name: Demo on GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build static demo
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GITHUB_PAGES_DEMO: "true"
+      NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+      NEXT_PUBLIC_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+      NEXT_PUBLIC_ENV: demo
+      NEXT_PUBLIC_DEMO: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # A static host cannot run the enquiry endpoint; the demo chat does not call it.
+      - name: Remove server-only routes
+        run: rm -rf src/app/api
+      - run: npm run build
+      # Next.js 16.5 export names some link-navigation files differently from what
+      # the browser requests; without this, clicking a link shows a blank page.
+      - run: node scripts/flatten-export-segments.mjs out
+      # Stop GitHub's Jekyll step from hiding the _next folder.
+      - run: touch out/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    name: Publish to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

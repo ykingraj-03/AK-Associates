@@ -2,6 +2,9 @@ import type { MetadataRoute } from "next";
 import { getProjects } from "@/lib/projects";
 import { site } from "@/data/site";
 
+// Built once at build time (also required by the GitHub Pages static export).
+export const dynamic = "force-static";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const projects = await getProjects();
   const pages = ["", "/projects", "/services", "/about", "/contact", "/privacy"];

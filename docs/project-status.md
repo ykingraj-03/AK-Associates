@@ -16,6 +16,7 @@ Legend: [x] done · [>] next up · [ ] left to do · (client) needs the client �
 - [x] Code on GitHub, private repository
 - [x] CI on every push: typecheck, lint, unit tests, build, Playwright browser tests (first run green)
 - [x] Preview tooling: dev server, Cloudflare preview (staging and production builds)
+- [x] Client demo on GitHub Pages: static build at ykingraj-03.github.io/AK-Associates, chat sends nothing (`.github/workflows/pages.yml`)
 
 ## 3. Design and build
 - [x] All v1 pages, header, footer, mobile menu (Escape closes it)

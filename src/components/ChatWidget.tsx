@@ -21,6 +21,8 @@ type Turnstile = {
 };
 
 const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+// Static client demo (GitHub Pages) has no /api/enquiry: walk the whole flow, send nothing.
+const IS_DEMO = process.env.NEXT_PUBLIC_DEMO === "true";
 
 // Guided enquiry chatbot: fixed questions, no AI. Collects need, location,
 // budget, optional note, and name plus phone or email, then posts to /api/enquiry.
@@ -93,6 +95,10 @@ export default function ChatWidget() {
       return;
     }
     setStep("sending");
+    if (IS_DEMO) {
+      setStep("done");
+      return;
+    }
     try {
       const res = await fetch("/api/enquiry", {
         method: "POST",
@@ -156,7 +162,11 @@ export default function ChatWidget() {
               </>
             ) : null}
             {step === "done" ? (
-              <p className={bubble}>Thank you. Your enquiry has been sent and we will contact you soon.</p>
+              <p className={bubble}>
+                {IS_DEMO
+                  ? "Demo only: this enquiry was not sent. On the live site it goes straight to the studio."
+                  : "Thank you. Your enquiry has been sent and we will contact you soon."}
+              </p>
             ) : null}
           </div>
 

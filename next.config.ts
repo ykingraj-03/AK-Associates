@@ -72,4 +72,21 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// Client demo on GitHub Pages (.github/workflows/pages.yml), switched on by
+// GITHUB_PAGES_DEMO=true. Pages only serves static files under /<repo>/, so the
+// demo is a static export with a base path: no headers (Pages cannot send them),
+// no /api/enquiry (the workflow removes it; the chat shows a demo message), and
+// images served as-is through a loader that adds the base path.
+// The real site is never built this way; it deploys to Cloudflare.
+const isPagesDemo = process.env.GITHUB_PAGES_DEMO === "true";
+
+const pagesDemoConfig: NextConfig = {
+  ...nextConfig,
+  output: "export",
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH ?? "",
+  trailingSlash: true,
+  images: { loader: "custom", loaderFile: "./src/lib/static-image-loader.ts" },
+  headers: undefined,
+};
+
+export default isPagesDemo ? pagesDemoConfig : nextConfig;
