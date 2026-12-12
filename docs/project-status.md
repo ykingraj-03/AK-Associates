@@ -54,9 +54,9 @@ Legend: [x] done · [>] next up · [ ] left to do · (client) needs the client �
 ## 6. Accounts and infrastructure (you, with the client)
 - [>] Client preview on akassociates.ac (`npm run cf:deploy:preview`: noindex, chat in demo mode)
 - [x] Domain akassociates.ac registered (Hostinger), DNS moved to Cloudflare. Check the registration is in the client's name
-- [ ] Business email with SPF, DKIM, DMARC
-- [ ] Resend account, sending domain verified; `RESEND_API_KEY`, `ENQUIRY_TO`, `ENQUIRY_FROM` set as Cloudflare secrets
-- [ ] Turnstile site created; site key in `.env.production.local`, secret as a Cloudflare secret
+- [x] Business email: Hostinger mail (ar@akassociates.ac); MX, SPF, DKIM, DMARC checked in Cloudflare DNS
+- [ ] Resend account, sending domain verified; `RESEND_API_KEY`, `ENQUIRY_TO`, `ENQUIRY_FROM` set as Cloudflare secrets (steps: `docs/enquiry-email-setup.md`)
+- [ ] Turnstile site created; site key in `.env.production.local`, secret as a Cloudflare secret (same doc)
 - [ ] `.env.production.local` with the real `NEXT_PUBLIC_SITE_URL`
 
 ## 7. Launch
