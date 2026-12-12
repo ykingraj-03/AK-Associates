@@ -5,6 +5,8 @@
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // Resizes and converts images (AVIF/WebP) for next/image; without it originals are sent.
+  "images": { "binding": "IMAGES" },
   "routes": [
     { "pattern": "akassociates.ac", "custom_domain": true },
     { "pattern": "www.akassociates.ac", "custom_domain": true }

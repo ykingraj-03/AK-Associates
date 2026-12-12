@@ -26,7 +26,8 @@ Legend: [x] done · [>] next up · [ ] left to do · (client) needs the client �
 - [x] Project filtering (all, completed, ongoing)
 - [x] UI/UX review fixes: label contrast on dark bands, 24px tap targets, About page layout
 - [ ] Favicon, phone home-screen icon
-- [ ] Image optimisation on Cloudflare (Cloudflare Images loader)
+- [x] Image optimisation on Cloudflare (`IMAGES` binding: AVIF/WebP, resized per screen)
+- [x] www.akassociates.ac forwards to akassociates.ac (308, `redirects` in `next.config.ts`)
 - [ ] Connect Sanity so the firm can add projects themselves (`sanity/README.md`)
 - [ ] Admin guide for adding a project
 

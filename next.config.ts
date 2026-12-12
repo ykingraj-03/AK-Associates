@@ -52,6 +52,27 @@ const securityHeaders = [
   },
 ];
 
+// One address for search engines: www.<domain> forwards permanently to <domain>,
+// keeping the path. Taken from NEXT_PUBLIC_SITE_URL at build time; skipped when
+// that is unset or local (dev, CI). Both hostnames are attached in wrangler.jsonc.
+function wwwRedirects() {
+  let host: string;
+  try {
+    host = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "").hostname;
+  } catch {
+    return [];
+  }
+  if (!host.includes(".") || host.startsWith("www.")) return [];
+  return [
+    {
+      source: "/:path*",
+      has: [{ type: "host" as const, value: `www.${host}` }],
+      destination: `https://${host}/:path*`,
+      permanent: true,
+    },
+  ];
+}
+
 const nextConfig: NextConfig = {
   // NOTE: create-next-app enabled `cacheComponents` and `partialPrefetching`.
   // They are switched off for now: the site is mostly static and we want the
@@ -72,6 +93,9 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  async redirects() {
+    return wwwRedirects();
+  },
 };
 
 // Client demo on GitHub Pages (.github/workflows/pages.yml), switched on by
@@ -89,6 +113,7 @@ const pagesDemoConfig: NextConfig = {
   trailingSlash: true,
   images: { loader: "custom", loaderFile: "./src/lib/static-image-loader.ts" },
   headers: undefined,
+  redirects: undefined,
 };
 
 export default isPagesDemo ? pagesDemoConfig : nextConfig;
