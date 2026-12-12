@@ -58,3 +58,23 @@ jobs:
             playwright-report/
             test-results/
           retention-days: 7
+
+  studio:
+    name: Sanity Studio typecheck and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: studio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: studio/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npx sanity build --yes
+        env:
+          SANITY_STUDIO_PROJECT_ID: ci-check
