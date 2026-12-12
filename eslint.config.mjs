@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Cloudflare (OpenNext / wrangler) build output: generated, and large enough to stall lint.
     ".open-next/**",
+    // Sanity Studio: its own package, checked with its own typecheck.
+    "studio/**",
     ".wrangler/**",
   ]),
 ]);

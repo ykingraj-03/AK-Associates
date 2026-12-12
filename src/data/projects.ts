@@ -1,5 +1,5 @@
 // PLACEHOLDER project data. Replaced by the CMS (Sanity) once content exists.
-// Shape must stay in sync with `Project` below and with sanity/schemas/project.ts.
+// Shape must stay in sync with `Project` below and with studio/schemaTypes/project.ts (mapped in src/lib/sanity.ts).
 export type ProjectStatus = "completed" | "ongoing";
 
 export type Project = {
@@ -12,6 +12,8 @@ export type Project = {
   areaSqft?: number;
   summary: string;
   description: string;
+  /** Main materials, for example ["Exposed brick", "Teak"]. */
+  materials?: string[];
   /** Image URLs. Empty means the placeholder block is shown. */
   images: { src: string; alt: string; caption?: string }[];
 };

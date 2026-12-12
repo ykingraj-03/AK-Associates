@@ -37,6 +37,10 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
     ["Year", project.year],
   ];
   if (project.areaSqft) facts.push(["Area", `${project.areaSqft.toLocaleString("en-IN")} sq ft`]);
+  if (project.materials?.length) facts.push(["Materials", project.materials.join(", ")]);
+  const gallery = project.images.slice(1);
+  // CMS images are full URLs; local ones are paths under the site.
+  const absolute = (src: string) => (src.startsWith("http") ? src : `${site.url}${src}`);
 
   return (
     <article className="mx-auto max-w-7xl px-6 pb-12 pt-16 md:px-10 md:pt-24">
@@ -71,6 +75,19 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
         </div>
       </div>
 
+      {gallery.length > 0 && (
+        <section aria-label={`More photos of ${project.title}`} className="mt-20 grid gap-8 md:grid-cols-2">
+          {gallery.map((img) => (
+            <figure key={img.src}>
+              <Reveal variant="mask" className="relative aspect-[3/2] overflow-hidden bg-paper-2">
+                <SafeImage src={img.src} alt={img.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+              </Reveal>
+              {img.caption && <figcaption className="mt-2 text-sm text-ink-soft">{img.caption}</figcaption>}
+            </figure>
+          ))}
+        </section>
+      )}
+
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -78,7 +95,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           name: project.title,
           description: project.summary,
           url: `${site.url}/projects/${project.slug}`,
-          ...(project.images.length ? { image: project.images.map((img) => `${site.url}${img.src}`) } : {}),
+          ...(project.images.length ? { image: project.images.map((img) => absolute(img.src)) } : {}),
           dateCreated: project.year,
           genre: project.category,
           locationCreated: { "@type": "Place", name: project.location },

@@ -8,7 +8,7 @@
 ## Build
 - [ ] Replace placeholders in `src/data/site.ts`, `src/data/projects.ts`, About and Privacy copy
 - [ ] Replace every AI-generated image in `public/images/` (hero-1 to hero-4, project covers, studio-process) with the firm's own photos, and remove the "AI-generated design study" captions from `src/data/projects.ts`
-- [ ] Connect Sanity (`sanity/README.md`)
+- [ ] Connect Sanity (`studio/README.md`)
 - [ ] Fonts, favicon, Open Graph image
 - [x] Content-Security-Policy added and tested (dev and production build on Cloudflare preview, Turnstile included)
 - [ ] Analytics origins added to the CSP once GA4 or Plausible is chosen

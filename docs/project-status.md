@@ -28,7 +28,7 @@ Legend: [x] done · [>] next up · [ ] left to do · (client) needs the client �
 - [ ] Favicon, phone home-screen icon
 - [x] Image optimisation on Cloudflare (`IMAGES` binding: AVIF/WebP, resized per screen)
 - [x] www.akassociates.ac forwards to akassociates.ac (308, `redirects` in `next.config.ts`)
-- [ ] Connect Sanity so the firm can add projects themselves (`sanity/README.md`)
+- [>] Sanity: Studio (`studio/`) with projects, services, team, firm details; site reads projects from it. Waiting on the project ID; then wire firm details, services and team, deploy the Studio, auto-rebuild on publish
 - [ ] Admin guide for adding a project
 
 ## 4. Quality, SEO and security
