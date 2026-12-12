@@ -76,5 +76,3 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npx sanity build --yes
-        env:
-          SANITY_STUDIO_PROJECT_ID: ci-check

@@ -4,7 +4,7 @@ Where the firm edits the website's content: firm details, projects, services, te
 Its own package (own `node_modules`); the website reads the published content through `src/lib/sanity.ts`.
 
 ## One-time setup (after the Sanity project exists)
-1. In this folder, copy `.env.example` to `.env` and fill `SANITY_STUDIO_PROJECT_ID`.
+1. Project ID `8s8cu78a`, dataset `production` (defaults in `env.ts`; `.env` can override).
 2. In the site folder, set `NEXT_PUBLIC_SANITY_PROJECT_ID` (and `NEXT_PUBLIC_SANITY_DATASET=production`) in `.env.local`, and for live builds in `.env.production.local`.
 3. sanity.io/manage → API → CORS origins: `http://localhost:3333` and `https://akassociates.ac`, with credentials.
 4. `npm install`, then `npm run dev` → http://localhost:3333 to try it.
@@ -26,7 +26,7 @@ is rebuilt by the **Deploy preview** GitHub Action (`.github/workflows/deploy-pr
 Run it by hand (GitHub > Actions > Deploy preview > Run workflow), or let Sanity trigger it:
 
 1. GitHub repository secrets: `CLOUDFLARE_API_TOKEN` (Cloudflare > My Profile > API Tokens > "Edit Cloudflare Workers"
-   template) and `CLOUDFLARE_ACCOUNT_ID`; repository variable `SANITY_PROJECT_ID`.
+   template) and `CLOUDFLARE_ACCOUNT_ID`.
 2. A GitHub fine-grained token for this repository only, permission **Contents: Read and write**.
 3. sanity.io/manage > API > Webhooks > Create:
    - URL `https://api.github.com/repos/<owner>/<repo>/dispatches`, method POST
