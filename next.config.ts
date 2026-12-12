@@ -11,19 +11,21 @@ const isDev = process.env.NODE_ENV === "development";
 // Third-party origins, one place to add more:
 // - Cloudflare Turnstile (enquiry chat spam check): script + iframe.
 // - Sanity image CDN: images, once the CMS is connected.
-// - Analytics (GA4 or Plausible): add its script/connect origins when chosen.
+// - Cloudflare Web Analytics: Cloudflare injects its beacon script, which reports back to cloudflareinsights.com.
 const TURNSTILE = "https://challenges.cloudflare.com";
+const CF_ANALYTICS_SCRIPT = "https://static.cloudflareinsights.com";
+const CF_ANALYTICS_REPORT = "https://cloudflareinsights.com";
 const SANITY_CDN = "https://cdn.sanity.io";
 
 const csp = [
   "default-src 'self'",
   // 'unsafe-eval' only in dev: React uses eval for server error stacks there.
-  `script-src 'self' 'unsafe-inline' ${TURNSTILE}${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' ${TURNSTILE} ${CF_ANALYTICS_SCRIPT}${isDev ? " 'unsafe-eval'" : ""}`,
   // Inline styles come from next/image, next/font and GSAP.
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob: ${SANITY_CDN}`,
   "font-src 'self'",
-  `connect-src 'self'${isDev ? " ws: wss:" : ""}`,
+  `connect-src 'self' ${CF_ANALYTICS_REPORT}${isDev ? " ws: wss:" : ""}`,
   `frame-src ${TURNSTILE}`,
   "object-src 'none'",
   "base-uri 'self'",

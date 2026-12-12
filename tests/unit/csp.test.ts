@@ -23,12 +23,12 @@ describe("Content-Security-Policy", () => {
     expect(p["default-src"]).toEqual(["'self'"]);
   });
 
-  it("allows only Cloudflare Turnstile as an outside script and frame", async () => {
+  it("allows only Turnstile and Cloudflare Web Analytics as outside origins", async () => {
     const p = await csp();
     const outside = (list: string[]) => list.filter((v) => v.startsWith("http"));
-    expect(outside(p["script-src"])).toEqual(["https://challenges.cloudflare.com"]);
+    expect(outside(p["script-src"])).toEqual(["https://challenges.cloudflare.com", "https://static.cloudflareinsights.com"]);
     expect(p["frame-src"]).toEqual(["https://challenges.cloudflare.com"]);
-    expect(p["connect-src"]).toEqual(["'self'"]);
+    expect(p["connect-src"]).toEqual(["'self'", "https://cloudflareinsights.com"]);
   });
 
   it("does not allow eval outside development", async () => {

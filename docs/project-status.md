@@ -69,7 +69,7 @@ Legend: [x] done · [>] next up · [ ] left to do · (client) needs the client �
 ## 8. After launch
 - [ ] Google Search Console verified, sitemap submitted
 - [ ] Google Business Profile claimed; name, address, phone match the site
-- [ ] Analytics (GA4 or Plausible) with events: enquiry sent, phone click, email click; add its origins to the CSP
+- [>] Cloudflare Web Analytics on (no cookies), allowed in the CSP. It has no custom events; add GA4 or Plausible later if enquiry/phone/email click tracking is needed, and mention analytics in the privacy page
 - [ ] Uptime monitoring and error tracking
 - [ ] Maintenance plan agreed; new projects added regularly (they drive local ranking)
 
