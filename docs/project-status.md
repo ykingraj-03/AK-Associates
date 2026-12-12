@@ -28,7 +28,7 @@ Legend: [x] done · [>] next up · [ ] left to do · (client) needs the client �
 - [ ] Favicon, phone home-screen icon
 - [x] Image optimisation on Cloudflare (`IMAGES` binding: AVIF/WebP, resized per screen)
 - [x] www.akassociates.ac forwards to akassociates.ac (308, `redirects` in `next.config.ts`)
-- [>] Sanity: Studio (`studio/`) with projects, services, team, firm details; site reads all four from it (placeholders until filled). Waiting on the project ID; then deploy the Studio. Auto-rebuild on publish is ready (`deploy-preview.yml`), needs Cloudflare token + webhook
+- [>] Sanity: Studio (`studio/`) with projects, services, team, firm details; site reads all four from it (placeholders until filled). Project 8s8cu78a; Studio live at https://ak-associates.sanity.studio. Auto-rebuild on publish is ready (`deploy-preview.yml`), needs Cloudflare token + webhook
 - [ ] Admin guide for adding a project
 
 ## 4. Quality, SEO and security
