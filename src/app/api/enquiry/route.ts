@@ -1,6 +1,6 @@
 import { Resend } from "resend";
 import { enquirySchema, escapeHtml } from "@/lib/enquiry";
-import { site } from "@/data/site";
+import { getSite } from "@/lib/content";
 
 // Enquiry endpoint. Order of defence: size limit, JSON parse, schema validation,
 // honeypot, rate limit, Turnstile (when configured), then email.
@@ -85,7 +85,7 @@ export async function POST(request: Request) {
       return json(200, { ok: true, dev: true });
     }
     console.error("[enquiry] email environment variables are missing");
-    return json(503, { ok: false, error: `We could not send your enquiry. Please call ${site.phone}.` });
+    return json(503, { ok: false, error: `We could not send your enquiry. Please call ${(await getSite()).phone}.` });
   }
 
   try {
@@ -101,7 +101,7 @@ export async function POST(request: Request) {
     if (error) throw new Error(error.message);
   } catch (err) {
     console.error("[enquiry] send failed", err);
-    return json(502, { ok: false, error: `We could not send your enquiry. Please call ${site.phone}.` });
+    return json(502, { ok: false, error: `We could not send your enquiry. Please call ${(await getSite()).phone}.` });
   }
 
   return json(200, { ok: true });

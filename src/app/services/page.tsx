@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Reveal from "@/components/Reveal";
-import { site } from "@/data/site";
+import { getSite } from "@/lib/content";
 import SafeImage from "@/components/SafeImage";
 
 export const metadata: Metadata = pageMetadata({
@@ -10,7 +10,8 @@ export const metadata: Metadata = pageMetadata({
   path: "/services",
 });
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const site = await getSite();
   return (
     <div className="mx-auto max-w-7xl px-6 pb-12 pt-16 md:px-10 md:pt-24">
       <p className="eyebrow mb-6">Services</p>

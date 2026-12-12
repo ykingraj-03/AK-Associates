@@ -17,7 +17,7 @@ function getClient(): SanityClient {
   return client;
 }
 
-type SanityImage = { alt?: string; caption?: string; asset?: { _ref: string } };
+export type SanityImage = { alt?: string; caption?: string; asset?: { _ref: string } };
 
 export type SanityProject = {
   slug?: string;
@@ -72,4 +72,43 @@ export async function fetchSanityProjects(): Promise<Project[]> {
   const docs = await getClient().fetch<SanityProject[]>(PROJECTS_QUERY);
   const toUrl = (img: SanityImage) => builder.image(img).width(2400).fit("max").url();
   return docs.map((d) => toProject(d, toUrl)).filter((p): p is Project => p !== null);
+}
+
+// Firm details, services and team in one request. Mapped and merged in src/lib/content.ts.
+export type SanitySiteContent = {
+  settings?: {
+    phone?: string;
+    whatsapp?: string;
+    email?: string;
+    street?: string;
+    city?: string;
+    postalCode?: string;
+    mapsUrl?: string;
+    hours?: string;
+    instagram?: string;
+    linkedin?: string;
+    tagline?: string;
+    founded?: string;
+    about?: string;
+    process?: string;
+  } | null;
+  services?: { title?: string; body?: string }[];
+  team?: { name?: string; role?: string; qualification?: string; bio?: string; photo?: SanityImage | null }[];
+};
+
+const SITE_CONTENT_QUERY = `{
+  "settings": *[_id == "siteSettings"][0]{
+    phone, whatsapp, email, street, city, postalCode, mapsUrl, hours, instagram, linkedin,
+    tagline, founded, about, process
+  },
+  "services": *[_type == "service"] | order(coalesce(order, 9999) asc, title asc){ title, body },
+  "team": *[_type == "teamMember"] | order(coalesce(order, 9999) asc, name asc){
+    name, role, qualification, bio, photo{ asset }
+  }
+}`;
+
+export async function fetchSanitySiteContent(): Promise<{ content: SanitySiteContent; imageUrl: (img: SanityImage) => string }> {
+  const builder = createImageUrlBuilder({ projectId, dataset });
+  const content = await getClient().fetch<SanitySiteContent>(SITE_CONTENT_QUERY);
+  return { content, imageUrl: (img) => builder.image(img).width(1200).fit("max").url() };
 }

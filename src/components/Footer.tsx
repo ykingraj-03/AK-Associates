@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { site } from "@/data/site";
+import { getSite } from "@/lib/content";
 
-export default function Footer() {
+export default async function Footer() {
+  const site = await getSite();
   return (
     <footer className="mt-32 bg-royal-deep text-paper">
       <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 md:grid-cols-3 md:px-10">
@@ -17,7 +18,19 @@ export default function Footer() {
             <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="link-underline inline-block py-1">{site.phone}</a>
             <br />
             {site.address.street}, {site.address.city}, {site.address.region} {site.address.postalCode}
+            {site.hours && (
+              <>
+                <br />
+                {site.hours}
+              </>
+            )}
           </address>
+          {(site.instagram || site.linkedin) && (
+            <p className="mt-3 flex gap-5">
+              {site.instagram && <a href={site.instagram} className="link-underline inline-block py-1" rel="noopener">Instagram</a>}
+              {site.linkedin && <a href={site.linkedin} className="link-underline inline-block py-1" rel="noopener">LinkedIn</a>}
+            </p>
+          )}
         </div>
         <div className="text-sm">
           <p className="eyebrow mb-4 text-gold-bright">Explore</p>

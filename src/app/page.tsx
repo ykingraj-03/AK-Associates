@@ -4,12 +4,12 @@ import Reveal from "@/components/Reveal";
 import ProjectCard from "@/components/ProjectCard";
 import HeroSlideshow from "@/components/HeroSlideshow";
 import { getProjects } from "@/lib/projects";
-import { site } from "@/data/site";
+import { getSite } from "@/lib/content";
 
 const heroSlides = ["/images/hero-1.jpg", "/images/hero-2.jpg", "/images/hero-3.jpg", "/images/hero-4.jpg"];
 
 export default async function HomePage() {
-  const projects = await getProjects();
+  const [projects, site] = await Promise.all([getProjects(), getSite()]);
   const featured = projects.slice(0, 2);
 
   return (

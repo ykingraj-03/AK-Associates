@@ -14,7 +14,11 @@ Its own package (own `node_modules`); the website reads the published content th
 | Studio section | On the website |
 |---|---|
 | Projects | Projects page, project pages, home page, sitemap, llms.txt |
-| Firm details, Services, Team | Not yet: still read from `src/data/site.ts` and the page files |
+| Firm details | Footer, Contact page (plus hours, WhatsApp, Maps link when filled), Studio page text, structured data, enquiry error message |
+| Services | Home page, Services page, structured data, llms.txt |
+| Team | Studio page (photo, name, role, qualification, one line) |
+
+The firm name, page titles and meta descriptions stay in `src/data/site.ts` (SEO, changed with the developer).
 
 ## How changes reach the site
 The site is static: content is read when it is built. After publishing in the Studio, redeploy

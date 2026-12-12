@@ -10,7 +10,7 @@ Marketing and portfolio site for an architecture firm. Goals: present completed 
 - Design: minimal, classic, calm. Warm paper background, deep navy ink text, **royal blue** (`bg-royal`, `bg-royal-deep`) for buttons and dark bands, **gold** accents (`text-gold` on light, `text-gold-bright` on dark blue). Display serif (Cormorant Garamond), body Inter, script accent (Pinyon Script) used sparingly. Avoid monochrome greys and heavy green. Gold is for accents, lines and large text only, never small body text on light backgrounds (contrast).
 - Scope v1: English only, pages Home, Projects, Project detail, Studio (about), Services, Contact, plus Privacy.
 - Chatbot: **guided flow only** (no AI/LLM). Enquiry goes by **email only** (Resend). No database in v1.
-- Content: headless CMS (**Sanity**). Studio in `studio/` (own package, see its README). Projects come from Sanity when `NEXT_PUBLIC_SANITY_PROJECT_ID` is set, otherwise from the placeholders in `src/data/projects.ts`; pages read through `src/lib/projects.ts` only. Firm details, services and team are in the Studio schema but not yet wired.
+- Content: headless CMS (**Sanity**). Studio in `studio/` (own package, see its README). When `NEXT_PUBLIC_SANITY_PROJECT_ID` is set, projects come from Sanity through `src/lib/projects.ts`, and firm details, services and team through `getSite()` in `src/lib/content.ts`; otherwise the placeholders in `src/data/`. Pages read only through those two files.
 - Hosting: **Cloudflare Workers** via `@opennextjs/cloudflare`. Source on GitHub.
 - All firm details and copy are PLACEHOLDERS (`src/data/site.ts`, page copy, privacy draft) until the client supplies real content.
 

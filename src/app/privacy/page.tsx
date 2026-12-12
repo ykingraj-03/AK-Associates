@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { site } from "@/data/site";
+import { getSite } from "@/lib/content";
 import SafeImage from "@/components/SafeImage";
 
 export const metadata: Metadata = pageMetadata({
@@ -11,7 +11,8 @@ export const metadata: Metadata = pageMetadata({
 
 // DRAFT. Must be reviewed by the client (and a lawyer if required) before launch.
 // India's Digital Personal Data Protection Act applies to enquiry data.
-export default function PrivacyPage() {
+export default async function PrivacyPage() {
+  const site = await getSite();
   return (
     <div className="mx-auto max-w-3xl px-6 pb-12 pt-16 md:pt-24">
       <h1 className="font-serif text-5xl">Privacy</h1>

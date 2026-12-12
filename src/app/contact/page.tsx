@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { site } from "@/data/site";
+import { getSite } from "@/lib/content";
 import SafeImage from "@/components/SafeImage";
 
 export const metadata: Metadata = pageMetadata({
@@ -9,7 +9,10 @@ export const metadata: Metadata = pageMetadata({
   path: "/contact",
 });
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const site = await getSite();
+  // wa.me needs the number as digits only, with the country code.
+  const whatsapp = site.whatsapp?.replace(/\D/g, "");
   return (
     <div className="mx-auto max-w-7xl px-6 pb-12 pt-16 md:px-10 md:pt-24">
       <p className="eyebrow mb-6">Contact</p>
@@ -31,7 +34,24 @@ export default function ContactPage() {
               <br />
               {site.address.region} {site.address.postalCode}
             </p>
+            {site.mapsUrl && (
+              <a href={site.mapsUrl} className="link-underline mt-2 inline-block py-1 text-sm text-ink-soft" rel="noopener">
+                Open in Google Maps
+              </a>
+            )}
           </div>
+          {site.hours && (
+            <div>
+              <p className="eyebrow mb-2">Hours</p>
+              <p className="font-serif text-2xl">{site.hours}</p>
+            </div>
+          )}
+          {whatsapp && (
+            <div>
+              <p className="eyebrow mb-2">WhatsApp</p>
+              <a href={`https://wa.me/${whatsapp}`} className="link-underline font-serif text-2xl" rel="noopener">{site.whatsapp}</a>
+            </div>
+          )}
         </address>
         <div className="overflow-hidden border border-line">
           <div className="relative overflow-hidden aspect-[2/1]">

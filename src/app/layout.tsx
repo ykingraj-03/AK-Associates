@@ -8,6 +8,7 @@ import SmoothScroll from "@/components/SmoothScroll";
 import ChatWidget from "@/components/ChatWidget";
 import JsonLd from "@/components/JsonLd";
 import { pageMetadata } from "@/lib/seo";
+import { getSite } from "@/lib/content";
 
 const display = Cormorant_Garamond({
   variable: "--font-display",
@@ -30,7 +31,10 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#f5f2ec" };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  // Firm details as edited in the CMS (falls back to src/data/site.ts).
+  const firm = await getSite();
+  const sameAs = [firm.instagram, firm.linkedin].filter((u): u is string => Boolean(u));
   return (
     <html lang="en-IN" className={`${display.variable} ${body.variable} ${script.variable}`}>
       <body className="flex min-h-screen flex-col">
@@ -60,24 +64,27 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             description: site.description,
             url: site.url,
             image: `${site.url}/opengraph-image`,
-            email: site.email,
-            telephone: site.phone,
+            email: firm.email,
+            telephone: firm.phone,
+            ...(firm.founded ? { foundingDate: firm.founded } : {}),
+            ...(firm.mapsUrl ? { hasMap: firm.mapsUrl } : {}),
+            ...(sameAs.length ? { sameAs } : {}),
             areaServed: site.areaServed.map((name) => ({ "@type": "Place", name })),
             hasOfferCatalog: {
               "@type": "OfferCatalog",
               name: "Services",
-              itemListElement: site.services.map((s) => ({
+              itemListElement: firm.services.map((s) => ({
                 "@type": "Offer",
                 itemOffered: { "@type": "Service", name: s.title, description: s.body },
               })),
             },
             address: {
               "@type": "PostalAddress",
-              streetAddress: site.address.street,
-              addressLocality: site.address.city,
-              addressRegion: site.address.region,
-              postalCode: site.address.postalCode,
-              addressCountry: site.address.country,
+              streetAddress: firm.address.street,
+              addressLocality: firm.address.city,
+              addressRegion: firm.address.region,
+              postalCode: firm.address.postalCode,
+              addressCountry: firm.address.country,
             },
           }}
         />

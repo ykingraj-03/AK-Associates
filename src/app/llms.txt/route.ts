@@ -1,12 +1,12 @@
 import { getProjects } from "@/lib/projects";
-import { site } from "@/data/site";
+import { getSite } from "@/lib/content";
 
 // /llms.txt: a plain-text summary of the firm for AI search tools (llmstxt.org).
 // Built from the same data as the pages, so it never drifts from the site.
 export const dynamic = "force-static";
 
 export async function GET() {
-  const projects = await getProjects();
+  const [projects, site] = await Promise.all([getProjects(), getSite()]);
   const lines = [
     `# ${site.name}`,
     "",
