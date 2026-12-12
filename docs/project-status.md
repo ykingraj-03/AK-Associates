@@ -51,8 +51,8 @@ Legend: [x] done · [>] next up · [ ] left to do · (client) needs the client �
 - [ ] Privacy policy reviewed (DPDP Act)
 
 ## 6. Accounts and infrastructure (you, with the client)
-- [>] Staging deploy on a free `workers.dev` address for client review (needs `npx wrangler login`)
-- [ ] Domain registered in the client's name, DNS on Cloudflare
+- [>] Client preview on akassociates.ac (`npm run cf:deploy:preview`: noindex, chat in demo mode)
+- [x] Domain akassociates.ac registered (Hostinger), DNS moved to Cloudflare. Check the registration is in the client's name
 - [ ] Business email with SPF, DKIM, DMARC
 - [ ] Resend account, sending domain verified; `RESEND_API_KEY`, `ENQUIRY_TO`, `ENQUIRY_FROM` set as Cloudflare secrets
 - [ ] Turnstile site created; site key in `.env.production.local`, secret as a Cloudflare secret
@@ -60,7 +60,7 @@ Legend: [x] done · [>] next up · [ ] left to do · (client) needs the client �
 
 ## 7. Launch
 - [ ] `npm run cf:preview:prod` checked, then `npm run cf:deploy`
-- [ ] Custom domain attached, HTTPS forced
+- [>] Custom domain attached via `routes` in `wrangler.jsonc` (HTTPS automatic); production deploy still to come
 - [ ] Cloudflare WAF rate-limit rule on `/api/enquiry`, Bot Fight Mode on
 - [ ] Real enquiry sent end to end and received by the firm
 - [ ] After deploy: robots allows crawling; sitemap and share tags show the real domain
@@ -74,7 +74,7 @@ Legend: [x] done · [>] next up · [ ] left to do · (client) needs the client �
 - [ ] Maintenance plan agreed; new projects added regularly (they drive local ranking)
 
 ## Next session, in order
-1. Staging deploy to `workers.dev` so the client can review on their phone
+1. Client preview on akassociates.ac so the client can review on their phone
 2. Favicon and home-screen icon
 3. Collect client content; swap in real details and photos
 4. Accounts: domain, email, Resend, Turnstile; then production deploy

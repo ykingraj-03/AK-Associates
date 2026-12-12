@@ -14,7 +14,8 @@
     "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "cf:deploy": "node scripts/build-production.mjs && opennextjs-cloudflare deploy",
     "cf:build:prod": "node scripts/build-production.mjs",
-    "cf:preview:prod": "node scripts/build-production.mjs && opennextjs-cloudflare preview"
+    "cf:preview:prod": "node scripts/build-production.mjs && opennextjs-cloudflare preview",
+    "cf:deploy:preview": "node scripts/build-preview.mjs && opennextjs-cloudflare deploy"
   },
   "dependencies": {
     "@sanity/image-url": "^2.2.0",

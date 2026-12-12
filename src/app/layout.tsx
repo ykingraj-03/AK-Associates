@@ -24,6 +24,8 @@ export const metadata: Metadata = {
   ...homeMeta,
   metadataBase: new URL(site.url),
   title: { default: site.defaultTitle, template: `%s | ${site.name}` },
+  // Never index anything except the live production site (staging and client previews).
+  robots: process.env.NEXT_PUBLIC_ENV === "production" ? undefined : { index: false, follow: false },
 };
 
 export const viewport: Viewport = { themeColor: "#f5f2ec" };
