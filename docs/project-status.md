@@ -76,7 +76,7 @@ Legend: [x] done · [>] next up · [ ] left to do · (client) needs the client �
 
 ## Next session, in order
 1. Client preview on akassociates.ac so the client can review on their phone
-2. Favicon and home-screen icon
+2. Favicon and home-screen icon (done: AK monogram; swap for the client logo when it arrives)
 3. Collect client content; swap in real details and photos
 4. Accounts: domain, email, Resend, Turnstile; then production deploy
 
